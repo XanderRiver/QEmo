@@ -1,0 +1,18 @@
+# 构建产物
+build/
+*.apk
+*.apk.idsig
+*.idsig
+
+# 本地签名材料（绝不入库）
+lib/*.keystore
+lib/*.jks
+
+# 工具链 jar（体积大，按 README 自行下载）
+lib/*.jar
+
+# LSPosed 运行期数据 / 调试产物
+lspd/
+__pycache__/
+node_modules/
+node_modules.orig/

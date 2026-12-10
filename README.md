@@ -63,11 +63,18 @@ px: 1=56x56#ffca39  40=#f3f3f3  60=#0a42b4  100=#ac555a  150=#f8df89  200=#ac81e
 
 ## 六、构建（不依赖 Android SDK）
 
+先准备 `lib/`（不入库）：
+
+| 文件 | 来源 | 用途 |
+|---|---|---|
+| `lib/android-4.1.1.4.jar` | 任意 Android SDK `platforms/android-*/android.jar` | aapt 的 `-I`、javac 的 android 类 |
+| `lib/r8-8.3.37.jar` | Maven `com.android.tools:r8:8.3.37` | 内含 `D8`，做 dex |
+| `lib/qemo.keystore` | 首次运行 `build.sh` 自动生成 | 签名（自己保管，别提交） |
+
 ```sh
 bash build.sh     # javac + d8 + aapt + apksigner，产物 qemo.apk
 ```
 
-- `lib/android-4.1.1.4.jar` 只作 aapt 的 `-I` 与 javac 的 android 类；
 - `stub/` 是 Xposed API 的最小桩（编译用，运行期由 LSPosed 提供）；
 - 安装：`pm install -r -d qemo.apk` → LSPosed 里确认模块已启用 → 强制停止并重启 QQ。
 
