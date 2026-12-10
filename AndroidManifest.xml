@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="qemo.probe"
+    android:versionCode="2"
+    android:versionName="1.1">
+
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="30" />
+
+    <application
+        android:label="QEmo"
+        android:allowBackup="false"
+        android:hasCode="true"
+        android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+        <meta-data android:name="xposedmodule" android:value="true" />
+        <meta-data android:name="xposeddescription" android:value="贴表情面板显示更多 emoji" />
+        <meta-data android:name="xposedminversion" android:value="82" />
+        <meta-data android:name="xposedscope" android:resource="@array/xposedscope" />
+
+        <activity
+            android:name="qemo.ui.SettingsActivity"
+            android:label="QEmo"
+            android:exported="true"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name="qemo.ui.QueryReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="qemo.QUERY" />
+            </intent-filter>
+        </receiver>
+
+        <provider
+            android:name="qemo.ui.SettingsProvider"
+            android:authorities="qemo.settings"
+            android:exported="true" />
+    </application>
+</manifest>
