@@ -78,7 +78,15 @@ bash build.sh     # javac + d8 + aapt + apksigner，产物 qemo.apk
 - `stub/` 是 Xposed API 的最小桩（编译用，运行期由 LSPosed 提供）；
 - 安装：`pm install -r -d qemo.apk` → LSPosed 里确认模块已启用 → 强制停止并重启 QQ。
 
-## 七、日志
+## 七、下载
+
+预编译包挂在 [Release v1.1](https://github.com/XanderRiver/qemo/releases/tag/v1.1)：
+
+- 附件 `qemo.apk`，20,939 字节
+- sha256 `11e94f469c5d07aa71d890c4d6f6760834ecc5e8ddba0e41077351a4048579a7`
+- 直链 <https://github.com/XanderRiver/qemo/releases/download/v1.1/qemo.apk>
+
+## 八、日志
 
 `/data/data/com.tencent.mobileqq/files/qemo.log`：
 
@@ -87,7 +95,7 @@ showPlaceholder=true/false
 emojiOrderList size=68 -> 223 (+155/822 noUni=0 noValid=599 cfgCnt=68 maxLocal=223)
 ```
 
-## 八、旧路径（已确认未被调用）
+## 九、旧路径（已确认未被调用）
 
 `com.tencent.qqnt.emotion.emoreply.EmoReplyUtils.b(List)` 里 `subList(0, COLUMNNUM*0)` 恒为空，
 但 hook 计数为 0，不是本问题的原因。
